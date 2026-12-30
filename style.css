@@ -1,0 +1,742 @@
+/* 1. Global Reset (Sare elements se default margin/padding hatayein) */
+* {
+  margin: 0.10rem;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. Body par horizontal overflow ko block karein */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  /* Ye kisi bhi haal me horizontal scrollbar nahi aane dega */
+  background-color: rgb(249, 255, 255);
+}
+
+/* 3. Header & Box Styling */
+header {
+  width: 100%;
+}
+
+/* Agar aapka logo single element hai */
+.box img {
+  margin-left: 15px;
+  /* Menu icon ke paas laane ke liye */
+  margin-right: auto;
+  /* Baaki saari empty space ko right side push kar dega */
+}
+
+.box {
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
+  width: 100%;
+  /* 99vw ya 100vw bilkul mat use karein */
+  height: 60px;
+  /* Fixed height mobile ke liye best rehti hai */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  /* Edges par space dene ke liye */
+}
+
+/* 4. Logo Styling */
+.box img {
+  height: 35px;
+  /* Mobile view ke hisab se height */
+  width: auto;
+  object-fit: contain;
+}
+
+/* 5. Navigation Links */
+.box ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Text ke beech ka space */
+}
+
+.box ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 0.85rem;
+  /* Mobile ke liye sahi font size */
+  white-space: nowrap;
+  /* Text ko do lines me tutne se rokega */
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  /* h1 aur div ko ek ke niche ek rakhne ke liye */
+  justify-content: center;
+  /* Vertically center */
+  align-items: center;
+  /* Horizontally center */
+  text-align: center;
+  /* Text align center */
+  min-height: 30vh;
+  font-family: sans-serif;
+}
+
+/* Desktop default styles */
+.cantener {
+  min-height: 50vh;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* 3 equal columns */
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.items {
+  border: none;
+  border-radius: 20px;
+  height: 50vh;
+  width: 100%;
+  /* Flex/Grid items me width 100% rakhein */
+
+  /* Smooth animation ke liye transition zaroori hai */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* Card Common Styles */
+.items {
+  position: relative;
+  height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Text & button ko bottom me shift karne ke liye */
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect */
+.items:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Individual Background Images with Dark Shadow Overlay */
+.items1 {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%),
+    url(full-length-shot-elegant-lady-red-hat-black-purple-outfit-posing-with-hanger-with-elegant-dresses-shoes-packages.jpg) center/cover no-repeat;
+}
+
+.items2 {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%),
+    url(istockphoto-1702461971-1024x1024.jpg) left/cover no-repeat;
+}
+
+.items3 {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%),
+    url(kids.jpg) center/cover no-repeat;
+}
+
+/* Inside Content Typography */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffb4b4;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #e0e0e0;
+  margin-bottom: 8px;
+}
+
+/* Explore Collection Glass Button */
+.btn {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 8px 16px;
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  /* Blur Effect */
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.03);
+}
+
+
+/* Jab cursor box par aayega */
+.items:hover {
+  /* -10px se box 10px upar shift ho jayega */
+  transform: translateY(-10px);
+
+  /* Optional: Accha look dene ke liye shadow bhi add kar sakte hain */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile Screens ke liye Media Query */
+@media (max-width: 768px) {
+  .cantener {
+    grid-template-columns: 1fr;
+    /* Ab sabhi boxes ek ke neeche ek aayenge */
+    gap: 1.5rem;
+    height: auto;
+    /* Height auto rakhein taaki saare boxes fit ho sakein */
+  }
+
+  .items {
+    width: 70%;
+    /* Mobile par centered look ke liye */
+    margin: 0 auto;
+  }
+}
+
+/* Screen ke bottom-center me fixed pill container */
+.floating-dock {
+  position: fixed;
+  bottom: 25px;
+  /* Screen ke niche se gap */
+  left: 50%;
+  transform: translateX(-50%);
+  /* Horizontal center alignment */
+
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+  background-color: #e0e0e0;
+  /* Gray pill background */
+  padding: 10px 14px;
+  border-radius: 50px;
+  /* Capsule shape */
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  /* Subtle shadow effect */
+  z-index: 1000;
+  /* Page ke upar rehne ke liye */
+}
+
+/* Inner white rounded square buttons */
+.dock-btn {
+  width: 50px;
+  height: 50px;
+  background-color: #ffffff;
+  /* Inner white box background */
+  border: none;
+  border-radius: 18px;
+  /* Rounded square corners */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 1.2rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover and Click Effects */
+.dock-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dock-btn:active {
+  transform: scale(0.95);
+}
+
+/* Footer Main Wrapper */
+.footer {
+  background-color: #111111;
+  /* Dark elegant background */
+  color: #ffffff;
+  padding: 40px 20px 20px 20px;
+  font-family: Arial, sans-serif;
+  margin-top: 50px;
+}
+
+/* Layout Grid/Flex */
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* About Section */
+.footer-section.about {
+  max-width: 450px;
+}
+
+.company-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.about-text {
+  font-size: 0.9rem;
+  color: #b3b3b3;
+  line-height: 1.6;
+}
+
+/* Social / Instagram Section */
+.footer-section.social h4 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 10px 20px;
+  border-radius: 50px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.instagram-link i {
+  font-size: 1.2rem;
+  color: #e1306c;
+  /* Official Instagram Pink Color */
+}
+
+.instagram-link:hover {
+  background-color: #e1306c;
+  color: #ffffff;
+  border-color: #e1306c;
+  transform: translateY(-3px);
+}
+
+.instagram-link:hover i {
+  color: #ffffff;
+}
+
+/* Bottom Copyright Section */
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.8rem;
+  color: #777777;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section.about {
+    max-width: 100%;
+  }
+}
+
+
+/* woman category style */
+
+/* Container Box */
+
+/* Arrow (Link) Styling */
+.woman a {
+  position: absolute;
+  left: 20px; /* Arrow ko bilkul left me flex-start par set karega */
+  
+  color: white;
+  text-decoration: none; /* Underline hatane ke liye */
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.woman {
+  border: none;
+  height: 10vh;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: bold;
+  font-size: 2rem;
+  background-color: #fd75a2d2;
+  color: white;
+}
+
+.woman-style {
+  border: none;
+  height: 70vh;
+  width: 99%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);/* 3 equal columns */
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  row-gap: 2rem;
+  align-content: start;
+  max-width: 500px;
+  margin: 50px;
+  
+}
+.woman-style a{
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.theme {
+  border: none;
+  border-radius: 20px;
+  /* background-color: #fd75a2d2; Image load hone tak fallback color */
+  height: 20vh;
+  width: 90%;
+  display: grid;
+  place-content: end center; /* Text bottom center me rahega */
+  padding-bottom: 15px;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+
+  /* --- IN NAYI PROPERTIES KO ADD KAREIN --- */
+  
+  /* Background Image Adjustments */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Image ke upar halki dark shade taaki white text saaf dikhe */
+  background-blend-mode: overlay;
+
+  /* Smooth Hover Transition */
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* --- HOVER EFFECT ADD KAREIN --- */
+
+.theme:hover {
+  transform: translateY(-8px) scale(1.03); /* Box thoda upar uthega aur bada hoga */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Soft shadow aayegi */
+}
+
+@media (max-width: 768px) {
+  .woman-style{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* man style */
+/* Container Box */
+.man {
+  position: relative; /* Absolute arrow positioning ke liye */
+  display: flex;
+  justify-content: center; /* "Man" text ko center me karega */
+  align-items: center;    /* Vertically center karega */
+  
+  background-color: #635bff; /* Aapka purple background color */
+  color: white;
+  height: 50px;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0 15px;
+}
+
+/* Arrow (Link) Styling */
+.man a {
+  position: absolute;
+  left: 20px; /* Arrow ko bilkul left me flex-start par set karega */
+  
+  color: white;
+  text-decoration: none; /* Underline hatane ke liye */
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.man-style a{
+  text-decoration: none;
+  color: inherit;
+  
+}
+
+.man-style {
+  border: none;
+  height: 70vh;
+  width: 99%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);/* 3 equal columns */
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  row-gap: 2rem;
+  align-content: start;
+  max-width: 500px;
+  margin: 50px;
+ 
+  
+}
+
+
+.style {
+  border: none;
+  border-radius: 20px;
+  /* background-color: #fd75a2d2; Image load hone tak fallback color */
+  height: 20vh;
+  width: 90%;
+  display: grid;
+  place-content: end center; /* Text bottom center me rahega */
+  padding-bottom: 15px;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+
+  /* --- IN NAYI PROPERTIES KO ADD KAREIN --- */
+  
+  /* Background Image Adjustments */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Image ke upar halki dark shade taaki white text saaf dikhe */
+  background-blend-mode: overlay;
+
+  /* Smooth Hover Transition */
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* --- HOVER EFFECT ADD KAREIN --- */
+
+.style:hover {
+  transform: translateY(-8px) scale(1.03); /* Box thoda upar uthega aur bada hoga */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Soft shadow aayegi */
+}
+
+@media (max-width: 768px) {
+  .man-style{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* kids style */
+/* Container Box */
+.kids {
+  position: relative; /* Absolute arrow positioning ke liye */
+  display: flex;
+  justify-content: center; /* "Man" text ko center me karega */
+  align-items: center;    /* Vertically center karega */
+  
+  background-color: rgba(248, 20, 20, 0.651); /* Aapka purple background color */
+  color: white;
+  height: 50px;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0 15px;
+}
+
+/* Arrow (Link) Styling */
+.kids a {
+  position: absolute;
+  left: 20px; /* Arrow ko bilkul left me flex-start par set karega */
+  
+  color: white;
+  text-decoration: none; /* Underline hatane ke liye */
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+
+.kids-style {
+  border: none;
+  height: 70vh;
+  width: 99%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);/* 3 equal columns */
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  row-gap: 2rem;
+  align-content: start;
+  max-width: 500px;
+  margin: 50px;
+  
+}
+.kids-style a{
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.menu {
+  border: none;
+  border-radius: 20px;
+  /* background-color: #fd75a2d2; Image load hone tak fallback color */
+  height: 20vh;
+  width: 90%;
+  display: grid;
+  place-content: end center; /* Text bottom center me rahega */
+  padding-bottom: 15px;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+
+  /* --- IN NAYI PROPERTIES KO ADD KAREIN --- */
+  
+  /* Background Image Adjustments */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Image ke upar halki dark shade taaki white text saaf dikhe */
+  background-blend-mode: overlay;
+
+  /* Smooth Hover Transition */
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* --- HOVER EFFECT ADD KAREIN --- */
+
+.menu:hover {
+  transform: translateY(-8px) scale(1.03); /* Box thoda upar uthega aur bada hoga */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Soft shadow aayegi */
+}
+
+@media (max-width: 768px) {
+  .kids-style{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Grid Setup (1 line me 2 products) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+/* Card Styling */
+.product-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image Container & Wishlist Icon Setup */
+.img-container {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.img-container img {
+  width: 100%;
+  height: 220px; /* Needs adjustment based on your images */
+  object-fit: cover;
+  display: block;
+}
+
+/* Top Right Heart Icon */
+.wishlist-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* Text Details Below Image */
+.product-details {
+  padding: 10px 4px;
+}
+
+.product-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 3px 0;
+}
+
+.product-desc {
+  font-size: 0.75rem;
+  color: #777;
+  margin: 0 0 6px 0;
+}
+
+.product-price {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #222;
+  margin: 0;
+}
